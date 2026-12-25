@@ -1,11 +1,12 @@
 # Build aşaması
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-ARG GEMINI_API_KEY
-RUN echo "GEMINI_API_KEY=$GEMINI_API_KEY" > .env
+# Boş bırakılırsa src/lib/config.ts içindeki varsayılan adres kullanılır
+ARG VITE_API_URL=
+ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
 # Yayın aşaması
